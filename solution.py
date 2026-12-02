@@ -89,46 +89,33 @@ class Clock:
             for name in d["arms"]:
                 self.arms[name] = Arm.from_robot(robot, name)
 
-    async def move_arms(self, goals):
-        """Move several arms at once, and wait until they've all arrived."""
-        await asyncio.gather(
-            *(
-                self.arms[name].move_to_joint_positions(JointPositions(values=joints))
-                for name, joints in goals.items()
-            )
-        )
-
     async def show(self, text):
-        """Draw text, one character per digit, and return how many arms moved."""
+        """Draw text on the wall, one character per digit."""
         chars = text.replace(":", "")
         if len(chars) != len(DIGITS) or any(c not in SHAPES for c in chars):
             raise ValueError(f"Can't show {text!r} on {len(DIGITS)} digits.")
-        goals = {}
+        # Look up the direction of every arm: pair each digit with its character,
+        # then each of the digit's arms with its direction from SHAPES.
+        directions = {}
         for d, char in zip(DIGITS, chars):
             for name, direction in zip(d["arms"], SHAPES[char]):
-                if direction is None:
-                    goals[name] = [0] + UPRIGHT
-                else:
-                    goals[name] = [direction] + LAID
-        names = list(goals)
-        readings = await asyncio.gather(
-            *(self.arms[name].get_joint_positions() for name in names)
-        )
-        start = {name: list(r.values) for name, r in zip(names, readings)}
-        changing = {
-            name: goal
-            for name, goal in goals.items()
-            if any(abs(a - b) > 1 for a, b in zip(start[name], goal))
-        }
-        # Take away the fill bars of digits that aren't 8, so no arm lands on one.
-        not_eights = [d["fill"] for d, c in zip(DIGITS, chars) if c != "8"]
-        await self.world.do_command({"command": "park_props", "props": not_eights})
-        # 1. Raise each moving arm to point at the camera, without turning it.
-        await self.move_arms({n: [start[n][0]] + UPRIGHT for n in changing})
-        # 2. Turn joint 0 toward the new direction while the arm is upright.
-        await self.move_arms({n: [goal[0]] + UPRIGHT for n, goal in changing.items()})
-        # 3. Lay down the arms that form segments.
-        await self.move_arms({n: g for n, g in changing.items() if g[1:] == LAID})
+                directions[name] = direction
+        segments = {name: d for name, d in directions.items() if d is not None}
+        # Take away every fill bar, so no arm lands on one.
+        fills = [d["fill"] for d in DIGITS]
+        await self.world.do_command({"command": "park_props", "props": fills})
+        # 1. Raise every arm to point at the camera, without turning it.
+        raises = []
+        for arm in self.arms.values():
+            joints = await arm.get_joint_positions()
+            raises.append(move(arm, [joints.values[0]] + UPRIGHT))
+        await asyncio.gather(*raises)
+        # 2. Turn the arms that draw segments while they're upright.
+        turns = [move(self.arms[name], [d] + UPRIGHT) for name, d in segments.items()]
+        await asyncio.gather(*turns)
+        # 3. Lay them down.
+        lays = [move(self.arms[name], [d] + LAID) for name, d in segments.items()]
+        await asyncio.gather(*lays)
         # Put a fill bar in the middle of each 8.
         for d, char in zip(DIGITS, chars):
             if char == "8":
@@ -140,7 +127,6 @@ class Clock:
                         "orientation_wxyz": [1, 0, 0, 0],
                     }
                 )
-        return len(changing)
 
     async def run(self):
         """Show the time, redraw it when the minute changes, and drop the seconds block."""
@@ -185,13 +171,17 @@ async def connect():
     return await RobotClient.at_address(MACHINE_ADDRESS, options)
 
 
+async def move(arm, joints):
+    await arm.move_to_joint_positions(JointPositions(values=joints))
+
+
 async def main():
     robot = await connect()
     try:
         clock = Clock(robot)
         if len(sys.argv) > 1:
-            moved = await clock.show(sys.argv[1])
-            print(f"Showing {sys.argv[1]!r}. Arms moved: {moved}")
+            await clock.show(sys.argv[1])
+            print(f"Showing {sys.argv[1]!r}.")
         else:
             await clock.run()
     finally:
