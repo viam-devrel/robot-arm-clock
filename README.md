@@ -10,18 +10,26 @@ In the workshop you build a digital clock out of 24 simulated robot arms in MuJo
 
 ## Run it
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs Python and the Viam Python SDK for you the first time you run a file.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
-1. In the Viam app, open your machine's **CONNECT** tab, select **Python SDK**, and turn on **Include API key**.
-2. Set the machine address, API key ID and API key it shows as environment variables:
+1. Install the dependencies:
 
    ```sh
-   export VIAM_ADDRESS="<machine-address>"
-   export VIAM_API_KEY_ID="<api-key-id>"
-   export VIAM_API_KEY="<api-key>"
+   uv sync                 # creates a venv and installs viam-sdk
    ```
 
-3. Run the starter to check the connection:
+2. In the Viam app, open your machine's **CONNECT** tab, select **Python SDK**, and turn on **Include API key**.
+3. Paste the machine address, API key and API key ID it shows into the top of `clock.py`:
+
+   ```python
+   MACHINE_ADDRESS = "<paste from Connect tab>"
+   API_KEY = "<paste from Connect tab>"
+   API_KEY_ID = "<paste from Connect tab>"
+   ```
+
+   Once the file holds your key, don't share it or commit it.
+
+4. Run the starter to check the connection:
 
    ```sh
    uv run clock.py
@@ -30,5 +38,5 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It insta
 Once you've filled it in, `uv run clock.py 7` draws a 7, `uv run clock.py 12:34` shows a time on four digits, and `uv run clock.py` with no text runs the clock.
 Press **Ctrl+C** to stop it.
 
-The finished version works the same way: `uv run solution.py 12:34` or `uv run solution.py`.
+The finished version works the same way, once you've pasted your machine address and API key into it too: `uv run solution.py 12:34` or `uv run solution.py`.
 It needs the machine configured through Phase 6 of the workshop: all 24 arms, the fill bars and ledges, the colon, and the seconds block.

@@ -4,7 +4,6 @@ Fill it in as you follow the workshop. solution.py has the finished code.
 """
 
 import asyncio
-import os
 import sys
 
 from viam.components.arm import Arm
@@ -12,11 +11,12 @@ from viam.components.generic import Generic
 from viam.proto.component.arm import JointPositions
 from viam.robot.client import RobotClient
 
-# Your machine's address and API key, from the CONNECT tab in the Viam app.
-# Set them as environment variables before you run this file.
-ADDRESS = os.environ["VIAM_ADDRESS"]
-API_KEY_ID = os.environ["VIAM_API_KEY_ID"]
-API_KEY = os.environ["VIAM_API_KEY"]
+# Your machine's address and API key. In the Viam app, open your machine's
+# CONNECT tab, select Python SDK, turn on Include API key, and paste them here.
+# Once this file holds your key, don't share it or commit it.
+MACHINE_ADDRESS = "<paste from Connect tab>"
+API_KEY = "<paste from Connect tab>"
+API_KEY_ID = "<paste from Connect tab>"
 
 # Phase 4: paste the clock's settings and digit table here.
 
@@ -26,7 +26,7 @@ API_KEY = os.environ["VIAM_API_KEY"]
 
 async def connect():
     options = RobotClient.Options.with_api_key(api_key=API_KEY, api_key_id=API_KEY_ID)
-    return await RobotClient.at_address(ADDRESS, options)
+    return await RobotClient.at_address(MACHINE_ADDRESS, options)
 
 
 async def main():
