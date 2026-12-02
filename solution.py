@@ -63,46 +63,22 @@ DROP_Z = 3.0
 # The world component's name, from Phase 1.
 WORLD = "sim-world"
 
-# The digits on the wall, from left to right: each digit's six arms, laid out
-# like the arms on the wall, its fill bar, and where the bar goes for an 8, in meters.
-DIGITS = [
-    {
-        "arms": [
-            "d1-arm-1", "d1-arm-2",
-            "d1-arm-3", "d1-arm-4",
-            "d1-arm-5", "d1-arm-6",
-        ],
-        "fill": "d1-fill",
-        "fill_position": [-2.125, -0.03, 1.253],
-    },
-    {
-        "arms": [
-            "d2-arm-1", "d2-arm-2",
-            "d2-arm-3", "d2-arm-4",
-            "d2-arm-5", "d2-arm-6",
-        ],
-        "fill": "d2-fill",
-        "fill_position": [-0.875, -0.03, 1.253],
-    },
-    {
-        "arms": [
-            "d3-arm-1", "d3-arm-2",
-            "d3-arm-3", "d3-arm-4",
-            "d3-arm-5", "d3-arm-6",
-        ],
-        "fill": "d3-fill",
-        "fill_position": [0.875, -0.03, 1.253],
-    },
-    {
-        "arms": [
-            "d4-arm-1", "d4-arm-2",
-            "d4-arm-3", "d4-arm-4",
-            "d4-arm-5", "d4-arm-6",
-        ],
-        "fill": "d4-fill",
-        "fill_position": [2.125, -0.03, 1.253],
-    },
-]
+# Where each digit's fill bar goes for an 8: x in meters, halfway between the
+# digit's two columns of arms, from the table in Phase 6.
+FILL_X = {1: -2.125, 2: -0.875, 3: 0.875, 4: 2.125}
+
+
+def digit(n):
+    """Digit n's six arms in order, its fill bar, and where the bar goes for an 8."""
+    return {
+        "arms": [f"d{n}-arm-{i}" for i in range(1, 7)],
+        "fill": f"d{n}-fill",
+        "fill_position": [FILL_X[n], -0.03, 1.253],
+    }
+
+
+# The digits on the wall, from left to right.
+DIGITS = [digit(1), digit(2), digit(3), digit(4)]
 
 
 class Clock:
