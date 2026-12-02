@@ -22,27 +22,6 @@ MACHINE_ADDRESS = "<paste from Connect tab>"
 API_KEY = "<paste from Connect tab>"
 API_KEY_ID = "<paste from Connect tab>"
 
-# The world component's name, from Phase 1.
-WORLD = "sim-world"
-
-
-# Where each digit's fill bar goes for an 8: x in meters, halfway between the
-# digit's two columns of arms, from the table in Phase 5.
-FILL_X = {1: -2.125, 2: -0.875, 3: 0.875, 4: 2.125}
-
-
-def digit(n):
-    """Digit n's six arms in order, its fill bar, and where the bar goes for an 8, in meters."""
-    return {
-        "arms": [f"d{n}-arm-{i}" for i in range(1, 7)],
-        "fill": f"d{n}-fill",
-        "fill_position": [FILL_X[n], -0.03, 1.253],
-    }
-
-
-# The digits on the wall, from left to right.
-DIGITS = [digit(1), digit(2), digit(3), digit(4)]
-
 # Joint 0 angles that lay an arm toward each neighbor, as the camera sees it.
 LEFT, DOWN, RIGHT, UP = 0, 90, 180, -90
 
@@ -79,6 +58,28 @@ SECONDS_BLOCK = "seconds-block"
 DROP_X = (-2.6, 2.6)
 DROP_Y = -1.1
 DROP_Z = 3.0
+
+
+# The world component's name, from Phase 1.
+WORLD = "sim-world"
+
+
+# Where each digit's fill bar goes for an 8: x in meters, halfway between the
+# digit's two columns of arms, from the table in Phase 6.
+FILL_X = {1: -2.125, 2: -0.875, 3: 0.875, 4: 2.125}
+
+
+def digit(n):
+    """Digit n's six arms in order, its fill bar, and where the bar goes for an 8, in meters."""
+    return {
+        "arms": [f"d{n}-arm-{i}" for i in range(1, 7)],
+        "fill": f"d{n}-fill",
+        "fill_position": [FILL_X[n], -0.03, 1.253],
+    }
+
+
+# The digits on the wall, from left to right.
+DIGITS = [digit(1), digit(2), digit(3), digit(4)]
 
 
 class Clock:

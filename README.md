@@ -7,6 +7,7 @@ In the workshop you build a digital clock out of 24 simulated robot arms in MuJo
 
 - `clock.py`: the starter file. It connects to your machine and lists its resources. You fill in the rest as you follow the workshop.
 - `solution.py`: the finished code, with all four digits, the clock and the seconds block. Use it to check your work or to catch up.
+- `check_shapes.py`: a helper for Phase 5. It draws each row of the digit table in `clock.py` as text, and says which rows don't make their digit. Run it with `uv run check_shapes.py`.
 
 ## Run it
 
@@ -35,7 +36,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/).
    uv run clock.py
    ```
 
-Once you've filled it in, `uv run clock.py 7` draws a 7, `uv run clock.py 12:34` shows a time on four digits, and `uv run clock.py` with no text runs the clock.
+Once you've filled it in, `uv run clock.py` draws a 4 at the end of Phase 4, then from Phase 5 `uv run clock.py 7` draws a 7, `uv run clock.py 12:34` shows a time on four digits, and `uv run clock.py` with no text runs the clock.
 Press **Ctrl+C** to stop it.
 
 The finished version works the same way, once you've pasted your machine address and API key into it too: `uv run solution.py 12:34` or `uv run solution.py`.

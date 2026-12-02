@@ -18,10 +18,7 @@ MACHINE_ADDRESS = "<paste from Connect tab>"
 API_KEY = "<paste from Connect tab>"
 API_KEY_ID = "<paste from Connect tab>"
 
-# Phase 4: paste the clock's settings and digit table here.
-
-
-# Phase 4: paste the Clock class here.
+# Phase 4: add the arm poses here.
 
 
 async def connect():
