@@ -26,17 +26,22 @@ API_KEY_ID = "<paste from Connect tab>"
 WORLD = "sim-world"
 
 
-def digit(n, fill_x):
+# Where each digit's fill bar goes for an 8: x in meters, halfway between the
+# digit's two columns of arms, from the table in Phase 5.
+FILL_X = {1: -2.125, 2: -0.875, 3: 0.875, 4: 2.125}
+
+
+def digit(n):
     """Digit n's six arms in order, its fill bar, and where the bar goes for an 8, in meters."""
     return {
         "arms": [f"d{n}-arm-{i}" for i in range(1, 7)],
         "fill": f"d{n}-fill",
-        "fill_position": [fill_x, -0.03, 1.253],
+        "fill_position": [FILL_X[n], -0.03, 1.253],
     }
 
 
 # The digits on the wall, from left to right.
-DIGITS = [digit(1, -2.125), digit(2, -0.875), digit(3, 0.875), digit(4, 2.125)]
+DIGITS = [digit(1), digit(2), digit(3), digit(4)]
 
 # Joint 0 angles that lay an arm toward each neighbor, as the camera sees it.
 LEFT, DOWN, RIGHT, UP = 0, 90, 180, -90
