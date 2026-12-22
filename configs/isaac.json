@@ -929,32 +929,12 @@
       }
     }
   ],
-  "services": [
-    {
-      "name": "code-1",
-      "api": "rdk:service:generic",
-      "model": "devrel:beac8e7d-0d17-4f55-b314-a8858f8f049d:generic-service",
-      "attributes": {
-        "genericcomponent": "sim-world",
-        "camera": "front-camera",
-        "timezone": "America/New_York"
-      }
-    }
-  ],
   "modules": [
     {
       "type": "registry",
       "name": "viam-labs_isaac-sim",
       "module_id": "viam-labs:isaac-sim",
       "version": "latest"
-    },
-    {
-      "type": "registry",
-      "name": "devrel_beac8e7d-0d17-4f55-b314-a8858f8f049d",
-      "module_id": "devrel:beac8e7d-0d17-4f55-b314-a8858f8f049d",
-      "version": "latest",
-      "reload_enabled": true,
-      "reload_time": "2026-12-09T14:53:56Z"
     }
   ]
 }
